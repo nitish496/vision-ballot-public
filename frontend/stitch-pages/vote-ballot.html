@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<script src="i18n/dictionary.js"></script>
+<script src="i18n/south-dictionary.js"></script>
+<script src="i18n/refresh-dictionary.js"></script>
+<script src="i18n/requested-changes-dictionary.js"></script>
+<script src="i18n/templates.js"></script>
+<script src="i18n/i18n-core.js"></script><meta charset="utf-8"><link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml"><script>(function(){try{var s=JSON.parse(sessionStorage.getItem('voteguard.session')||'null');if(!s||!s.user){document.documentElement.style.visibility='hidden';location.replace('officer-auth.html');return;}if(s.user.role !== 'BOOTH_OFFICER'){var LANDING_PAGE={ADMIN:'admin-control-center.html',DISTRICT_ELECTION_OFFICER:'query-console.html',STATE_ADMIN_ELECTION_OFFICER:'query-console.html'};document.documentElement.style.visibility='hidden';location.replace(LANDING_PAGE[s.user.role] || 'officer-auth.html');}}catch(e){document.documentElement.style.visibility='hidden';location.replace('officer-auth.html');}})();</script><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><title>Vision Ballot Operator Terminal</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}</style><link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="workflow.css">
+<script src="site-shell.js" defer></script>
+</head><body class="vb-page vb-app vb-sensitive-flow bg-background font-body-md text-on-surface antialiased"><a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-space-md focus:py-space-sm focus:bg-primary focus:text-on-primary focus:rounded-lg focus:outline-none" href="#main-content">Skip to main content</a><aside class="vb-sidebar fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="px-space-xl mb-space-2xl flex items-center gap-space-sm shrink-0"><img src="assets/logo-mark.svg" alt="Vision Ballot logo" class="h-12 w-12 shrink-0 rounded-full object-cover"><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">Vision Ballot</span><span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider mt-space-xxs">EVM Terminal</span></div></div><div class="px-space-xl mb-space-md"><span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Navigation Engine</span></div><nav class="flex-1 px-space-lg flex flex-col gap-space-xs"><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="home.html">Public Portal</a><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-colors bg-secondary-container text-on-secondary-fixed font-bold rounded-lg shadow-sm" href="officer-booth-dashboard.html">Officer Booth</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="admin-control-center.html">Admin Control Center</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="live-results.html">Live Results</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="about-hardware.html">About &amp; Hardware</a></nav><div class="px-space-lg mt-auto"><div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Booth Officer</span><span class="font-label-sm text-label-sm text-tertiary font-bold">Verified</span></div><span class="font-body-md-bold text-body-md-bold text-on-surface" id="sidebar-officer-name">—</span><span class="font-label-sm text-label-sm text-secondary" id="sidebar-officer-meta">—</span></div></div></aside><div class="vb-workspace pl-72"><header class="vb-topbar fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm uppercase font-semibold tracking-wider text-secondary">ACADEMIC ELECTION INFRASTRUCTURE &amp; EVM PORTAL</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm bg-surface-container px-space-md py-space-xs rounded-lg"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-code-mono text-code-mono text-on-surface font-medium">WiFi EVM</span></div><span class="text-outline-variant font-code-mono text-code-mono">|</span><div class="flex items-center gap-space-xxs text-tertiary"><span class="material-symbols-outlined text-[15px]">lock</span><span class="font-label-sm text-label-sm font-semibold tracking-wider uppercase">Authenticated API</span></div></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button class="p-space-xs text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors flex items-center justify-center" id="btn-logout" title="Sign Out" type="button"><span class="material-symbols-outlined text-[20px]">lock_clock</span></button></div></div></header><main class="relative pt-20 bg-background min-h-screen px-space-xl py-space-xl" id="main-content"><div class="flex flex-col w-full gap-space-xl">
+
+<div class="flex flex-wrap items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center justify-center w-10 h-10 rounded-lg bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">how_to_vote</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface">Voter Verification &amp; Digital EVM Ballot</span>
+<span class="px-space-xs py-space-xxs rounded-lg bg-tertiary-container text-on-tertiary font-label-sm text-label-sm">EVM UNIT — <span id="header-booth-code">—</span></span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">Verify identity, then enable the physical EVM for the voter to press their choice.</span>
+</div>
+</div>
+<a class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-body-md-bold text-body-md-bold transition-colors" href="officer-booth-dashboard.html">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Booth Dashboard</span>
+</a>
+</div>
+
+<div class="hidden rounded-lg px-space-md py-space-sm font-body-md-medium text-body-md-medium" id="page-banner"></div>
+
+<!-- Loading state -->
+<div class="flex flex-col items-center justify-center gap-space-md py-space-4xl" id="state-loading">
+<span class="material-symbols-outlined text-[40px] text-primary animate-spin">progress_activity</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Verifying voter and election status…</span>
+</div>
+
+<!-- Blocked state: any reason this voter/session can't proceed, using the real reason from the backend -->
+<div class="hidden flex-col items-center gap-space-lg py-space-3xl max-w-2xl mx-auto w-full text-center" id="state-blocked">
+<div class="w-20 h-20 rounded-full bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[44px]">block</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Cannot Proceed With This Vote</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" id="blocked-message">—</p>
+<a id="btn-camera-checkin" class="hidden text-primary underline" href="face-checkin.html">Complete camera check-in</a>
+</div>
+<a class="px-space-xl py-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md-bold text-body-md-bold shadow-md transition-all flex items-center gap-space-sm" href="officer-booth-dashboard.html">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>Back to Booth Dashboard</span>
+</a>
+</div>
+
+<!-- Success state: real vote confirmation -->
+<div class="hidden flex-col items-center gap-space-lg py-space-3xl max-w-2xl mx-auto w-full text-center" id="state-success">
+<div class="w-20 h-20 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[44px]">check_circle</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Vote Recorded</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+Your vote has been recorded and locked. The selected candidate is not displayed on this receipt.
+</p>
+<p class="font-label-sm text-label-sm text-secondary" id="success-timestamp">—</p>
+</div>
+<a class="px-space-xl py-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md-bold text-body-md-bold shadow-md transition-all flex items-center gap-space-sm" href="officer-booth-dashboard.html">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>Back to Booth Dashboard</span>
+</a>
+<span class="font-label-sm text-label-sm text-secondary" id="success-redirect-note"></span>
+</div>
+
+<!-- Active ballot state: real voter + real candidates -->
+<div class="hidden flex-col gap-space-xl max-w-5xl mx-auto w-full" id="state-ballot">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col items-center text-center">
+<div class="relative mb-space-lg">
+<div class="w-32 h-32 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[64px] text-primary">account_circle</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold" id="voter-name">—</h2>
+<span class="font-code-mono text-code-mono font-bold text-primary bg-primary-fixed/50 px-space-md py-space-xxs rounded-lg mt-space-xs" id="voter-epic">—</span>
+<div class="flex items-center gap-space-xs mt-space-md px-space-md py-space-xs rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>Identity Confirmed • Ready to Vote</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">badge</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Voter Dossier &amp; Registry Audit</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="flex flex-col bg-surface-container-low p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Voter ID</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface mt-space-xxs font-code-mono" id="voter-id-value">—</span>
+</div>
+<div class="flex flex-col bg-surface-container-low p-space-md rounded-lg">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Age</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface mt-space-xxs" id="voter-age">—</span>
+</div>
+<div class="flex flex-col bg-surface-container-low p-space-md rounded-lg md:col-span-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Designated Polling Station</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface mt-space-xxs" id="voter-booth">—</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-sm p-space-md rounded-lg bg-tertiary-container/15 text-tertiary">
+<span class="material-symbols-outlined text-[22px] shrink-0">verified_user</span>
+<div class="flex flex-col">
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Registry Clearance Confirmed</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-space-xxs">Registered voter, assigned to your booth, no prior ballot cast in this election.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">memory</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Hardware Vote — ESP32 EVM</h3>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container" id="evm-link-badge">
+<span class="w-2 h-2 rounded-full bg-outline-variant" id="evm-link-dot"></span>
+<span class="font-code-mono text-code-mono text-on-surface-variant font-medium" id="evm-link-label">EVM idle</span>
+</div>
+</div>
+
+<p class="font-body-md text-body-md text-on-surface-variant">
+Press <strong>Enable Vote</strong> to arm the polling booth's EVM. The voter then presses the physical button for their chosen candidate on the machine — the selection is never made on this screen.
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-md" id="evm-button-map">
+</div>
+
+<div class="hidden flex-col gap-space-sm p-space-lg rounded-lg bg-tertiary-container/15 text-tertiary" id="evm-waiting">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px] animate-pulse">sensors</span>
+<span class="font-body-md-bold text-body-md-bold text-on-surface">Waiting for the voter to press a button on the EVM…</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="evm-countdown">—</span>
+</div>
+
+<div class="hidden flex-col gap-space-sm p-space-lg rounded-lg bg-error-container text-error" id="evm-error">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px]">error</span>
+<span class="font-body-md-bold text-body-md-bold" id="evm-error-message">—</span>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-lg">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[28px]">how_to_vote</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Presiding Officer Authorization</h3>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant mt-space-xxs" id="evm-auth-caption">Arms the EVM so this voter's next button press is recorded. This cannot be undone.</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md shrink-0">
+<button class="px-space-lg py-space-md rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-body-md-bold text-body-md-bold transition-colors flex items-center gap-space-xs" id="btn-flag-query" type="button">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+<span>Reject / Flag Query</span>
+</button>
+<button class="hidden px-space-lg py-space-md rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-body-md-bold text-body-md-bold transition-colors flex items-center gap-space-xs" id="btn-cancel-evm" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Cancel</span>
+</button>
+<button class="px-space-xl py-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-md-bold text-body-md-bold shadow-md transition-all flex items-center gap-space-sm" id="btn-enable-vote" type="button">
+<span class="material-symbols-outlined text-[22px]">lock_open</span>
+<span id="btn-enable-vote-label">Enable Vote</span>
+</button>
+</div>
+</div>
+</div>
+
+</div></main></div>
+<script src="config.js"></script>
+<script src="voteguard-api.js"></script>
+<script>
+(function () {
+  const user = (function() {
+    const u = VoteGuard.currentUser();
+    if (!u) { window.location.href = 'officer-auth.html'; return null; }
+    if (u.role !== 'BOOTH_OFFICER') {
+      const LANDING_PAGE = {
+        ADMIN: 'admin-control-center.html',
+        DISTRICT_ELECTION_OFFICER: 'query-console.html',
+        STATE_ADMIN_ELECTION_OFFICER: 'query-console.html',
+      };
+      window.location.href = LANDING_PAGE[u.role] || 'officer-auth.html';
+      return null;
+    }
+    return u;
+  })();
+  if (!user) return;
+  document.getElementById('sidebar-officer-name').textContent = user.name || user.username;
+  document.getElementById('sidebar-officer-meta').textContent = user.username;
+
+  const params = new URLSearchParams(location.search);
+  const voterId = (params.get('voterId') || '').trim();
+
+  const banner = document.getElementById('page-banner');
+  const stateLoading = document.getElementById('state-loading');
+  const stateBlocked = document.getElementById('state-blocked');
+  const stateBallot = document.getElementById('state-ballot');
+  const stateSuccess = document.getElementById('state-success');
+
+  function showOnly(el) {
+    [stateLoading, stateBlocked, stateBallot, stateSuccess].forEach((s) => {
+      s.classList.toggle('hidden', s !== el);
+      s.classList.toggle('flex', s === el && s !== stateLoading);
+    });
+    stateLoading.classList.toggle('flex', el === stateLoading);
+  }
+
+  function block(message) {
+    document.getElementById('blocked-message').textContent = message;
+    showOnly(stateBlocked);
+  }
+
+  let currentElection = null;
+  let candidates = [];
+  let evmPollTimer = null;
+  let evmCountdownTimer = null;
+  let evmExpiresAt = null;
+  let evmPollGeneration = 0;
+  let evmWaiting = false;
+
+  function setEvmLink(state) {
+    // state: 'idle' | 'armed' | 'error'
+    const dot = document.getElementById('evm-link-dot');
+    const label = document.getElementById('evm-link-label');
+    if (state === 'armed') {
+      dot.className = 'w-2 h-2 rounded-full bg-tertiary animate-pulse';
+      label.textContent = 'EVM armed';
+    } else if (state === 'error') {
+      dot.className = 'w-2 h-2 rounded-full bg-error';
+      label.textContent = 'EVM error';
+    } else {
+      dot.className = 'w-2 h-2 rounded-full bg-outline-variant';
+      label.textContent = 'EVM idle';
+    }
+  }
+
+  function renderButtonMap(buttons) {
+    // `buttons` is either the local candidate list (pre-arm preview, no
+    // physical wiring confirmed yet) or the server's confirmed mapping from
+    // POST /api/evm/arm — both are [{ index, candidateId, name, symbol }]-shaped
+    // once normalized below.
+    const grid = document.getElementById('evm-button-map');
+    const slots = [1, 2, 3, 4].map((index) => buttons.find((b) => b.index === index) || null);
+    grid.innerHTML = slots.map((b, i) => {
+      const index = i + 1;
+      if (!b) {
+        return `
+          <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low opacity-50">
+            <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Button ${index}</span>
+            <span class="font-body-md text-body-md text-on-surface-variant">Not wired for this election</span>
+          </div>`;
+      }
+      const name = VoteGuard.escapeHtml(b.name);
+      const symbol = VoteGuard.escapeHtml(b.symbol || '');
+      return `
+        <div class="flex flex-col gap-space-xs p-space-lg rounded-xl bg-surface-container-low">
+          <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Button ${index}</span>
+          ${symbol ? `<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Symbol: ${symbol}</span>` : ''}
+          <span class="font-body-md-bold text-body-md-bold text-on-surface">${name}</span>
+        </div>`;
+    }).join('');
+  }
+
+  function stopEvmPolling() {
+    evmPollGeneration += 1;
+    if (evmPollTimer) { clearTimeout(evmPollTimer); evmPollTimer = null; }
+    if (evmCountdownTimer) { clearInterval(evmCountdownTimer); evmCountdownTimer = null; }
+  }
+
+  function resetEvmUi() {
+    stopEvmPolling();
+    evmWaiting = false;
+    evmExpiresAt = null;
+    document.getElementById('evm-waiting').classList.add('hidden');
+    document.getElementById('evm-waiting').classList.remove('flex');
+    document.getElementById('evm-error').classList.add('hidden');
+    document.getElementById('evm-error').classList.remove('flex');
+    document.getElementById('btn-cancel-evm').classList.add('hidden');
+    const btn = document.getElementById('btn-enable-vote');
+    btn.disabled = false;
+    btn.classList.remove('opacity-50', 'pointer-events-none');
+    document.getElementById('btn-enable-vote-label').textContent = 'Enable Vote';
+    setEvmLink('idle');
+  }
+
+  function showEvmError(message) {
+    stopEvmPolling();
+    document.getElementById('evm-waiting').classList.add('hidden');
+    document.getElementById('evm-waiting').classList.remove('flex');
+    // A network failure does not prove the backend session was cancelled.
+    document.getElementById('btn-cancel-evm').classList.remove('hidden');
+    const btn = document.getElementById('btn-enable-vote');
+    btn.disabled = false;
+    btn.classList.remove('opacity-50', 'pointer-events-none');
+    document.getElementById('btn-enable-vote-label').textContent = 'Enable Vote';
+    document.getElementById('evm-error-message').textContent = message;
+    const box = document.getElementById('evm-error');
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    setEvmLink('error');
+  }
+
+  function showVoteRecorded(timestamp, voteId) {
+    stopEvmPolling();
+    const ts = timestamp ? new Date(timestamp) : new Date();
+    document.getElementById('success-timestamp').textContent = `Recorded ${ts.toLocaleTimeString()} • Vote #${(voteId || '').toString().slice(0, 8)}`;
+
+    let secondsLeft = 6;
+    const note = document.getElementById('success-redirect-note');
+    const tick = () => {
+      note.textContent = `Returning to the booth dashboard in ${secondsLeft}s…`;
+      if (secondsLeft <= 0) {
+        location.href = 'officer-booth-dashboard.html';
+        return;
+      }
+      secondsLeft -= 1;
+      setTimeout(tick, 1000);
+    };
+    tick();
+    showOnly(stateSuccess);
+  }
+
+  function showArmedSession(status) {
+    evmWaiting = true;
+    evmExpiresAt = status.expiresAt;
+    const btn = document.getElementById('btn-enable-vote');
+    btn.disabled = true;
+    btn.classList.add('opacity-50', 'pointer-events-none');
+    document.getElementById('btn-enable-vote-label').textContent = 'Enable Vote';
+    document.getElementById('btn-cancel-evm').classList.remove('hidden');
+    document.getElementById('evm-waiting').classList.remove('hidden');
+    document.getElementById('evm-waiting').classList.add('flex');
+    setEvmLink('armed');
+    if (!evmCountdownTimer) {
+      evmCountdownTimer = setInterval(() => {
+        if (!evmExpiresAt) return;
+        const secondsLeft = Math.max(0, Math.ceil((evmExpiresAt - Date.now()) / 1000));
+        document.getElementById('evm-countdown').textContent = `Expires in ${secondsLeft}s`;
+      }, 1000);
+    }
+  }
+
+  function pollEvmStatus(immediate = true) {
+    stopEvmPolling();
+    const generation = evmPollGeneration;
+    const poll = async () => {
+      const status = await VoteGuard.getEvmStatus();
+      if (generation !== evmPollGeneration) return;
+      if (!status.ok) {
+        document.getElementById('evm-link-label').textContent = 'Backend unreachable — retrying';
+        document.getElementById('evm-error-message').textContent = status.data.message;
+        document.getElementById('evm-error').classList.remove('hidden');
+        evmPollTimer = setTimeout(poll, 5000);
+        return;
+      }
+      document.getElementById('evm-error').classList.add('hidden');
+      if (status.data.result && status.data.result.voterId === voterId) {
+        showVoteRecorded(status.data.result.timestamp, status.data.result.voteId);
+        return;
+      }
+      if (status.data.armed && status.data.voterId !== voterId) {
+        showEvmError('This booth is armed for a different voter. Cancel that session before continuing.');
+        document.getElementById('btn-enable-vote').disabled = true;
+        return;
+      }
+      if (!status.data.armed) {
+        const wasWaiting = evmWaiting;
+        resetEvmUi();
+        if (wasWaiting) {
+          document.getElementById('evm-error-message').textContent = 'No signal was received from the EVM within the time limit. Press "Enable Vote" to try again.';
+          document.getElementById('evm-error').classList.remove('hidden');
+        }
+        document.getElementById('evm-link-label').textContent = status.data.device?.connected
+          ? 'ESP32 connected · EVM idle' : 'ESP32 not confirmed';
+        pollEvmStatus(false);
+        return;
+      }
+      showArmedSession(status.data);
+      document.getElementById('evm-link-label').textContent = status.data.device?.connected
+        ? 'ESP32 connected · EVM armed'
+        : 'EVM armed · ESP32 not confirmed';
+      evmPollTimer = setTimeout(poll, 3000);
+    };
+    if (immediate) poll();
+    else evmPollTimer = setTimeout(poll, 3000);
+
+  }
+
+  async function init() {
+    if (!voterId) {
+      block('No voter ID was provided. Go back to the booth dashboard and start again from "Start Vote".');
+      return;
+    }
+
+    const dashboardResult = await VoteGuard.getBoothDashboard();
+    if (!dashboardResult.ok) {
+      block(dashboardResult.data.message);
+      return;
+    }
+    const d = dashboardResult.data;
+    document.getElementById('header-booth-code').textContent = d.booth.boothCode;
+    currentElection = d.election;
+
+    if (!currentElection || currentElection.status !== 'IN_PROGRESS') {
+      block('No election is currently in progress at your booth. Ask your Station Administrator to start one first.');
+      return;
+    }
+
+    const eligibility = await VoteGuard.verifyVoter(voterId, undefined, true);
+    if (!eligibility.ok) {
+      block(eligibility.data.message);
+      return;
+    }
+    if (!eligibility.data.eligible) {
+      block(eligibility.data.message || 'This voter cannot vote right now.');
+      if (eligibility.data.reason === 'FACE_REQUIRED') {
+        const link = document.getElementById('btn-camera-checkin');
+        link.href = `face-checkin.html?voterId=${encodeURIComponent(voterId)}`;
+        link.classList.remove('hidden');
+      }
+      return;
+    }
+    const voter = eligibility.data.voter;
+
+    const candidatesResult = await VoteGuard.listCandidates();
+    if (!candidatesResult.ok || !candidatesResult.data.length) {
+      block('Could not load the candidate list for this constituency. Try again from the booth dashboard.');
+      return;
+    }
+    candidates = candidatesResult.data;
+
+    if (candidates.length > 4) {
+      block(`This hardware EVM has 4 buttons, but this election has ${candidates.length} candidates. Ask an administrator to reduce the candidate list.`);
+      return;
+    }
+
+    document.getElementById('voter-name').textContent = voter.name;
+    document.getElementById('voter-id-value').textContent = voter.voterId;
+    document.getElementById('voter-epic').textContent = VG_I18N.template("VOTER ID: {id}", { id: voter.voterId });
+    document.getElementById('voter-age').textContent = String(voter.age);
+    document.getElementById('voter-booth').textContent = VG_I18N.template("Booth {code} — {name}", { code: d.booth.boothCode, name: d.booth.name });
+    document.getElementById('evm-auth-caption').textContent =
+      `Backend: ${VoteGuard.apiBase}. ESP32 boothId: ${user.boothId}. Arming lasts 2 minutes; Cancel disarms it.`;
+
+    renderButtonMap(candidates.map((c, i) => ({ index: i + 1, candidateId: c.id, name: c.name, symbol: c.symbol })));
+    resetEvmUi();
+    showOnly(stateBallot);
+    const hardware = await VoteGuard.getEvmStatus();
+    if (hardware.ok) {
+      if (hardware.data.armed) {
+        evmExpiresAt = hardware.data.expiresAt;
+        document.getElementById('btn-enable-vote').disabled = true;
+        document.getElementById('btn-enable-vote').classList.add('opacity-50', 'pointer-events-none');
+        document.getElementById('btn-cancel-evm').classList.remove('hidden');
+        document.getElementById('evm-waiting').classList.remove('hidden');
+        document.getElementById('evm-waiting').classList.add('flex');
+        pollEvmStatus();
+      } else {
+        document.getElementById('evm-link-label').textContent = hardware.data.device?.connected
+          ? 'ESP32 connected · EVM idle' : 'ESP32 not confirmed';
+      }
+    } else {
+      document.getElementById('evm-link-label').textContent = 'Backend status unavailable';
+    }
+    if (!hardware.ok || !hardware.data.armed) pollEvmStatus(false);
+  }
+
+  document.getElementById('btn-enable-vote').addEventListener('click', async () => {
+    if (!currentElection) return;
+    banner.classList.add('hidden');
+    document.getElementById('evm-error').classList.add('hidden');
+    document.getElementById('evm-error').classList.remove('flex');
+
+    const btn = document.getElementById('btn-enable-vote');
+    if (btn.disabled) return;
+    stopEvmPolling();
+    btn.disabled = true;
+    btn.classList.add('opacity-50', 'pointer-events-none');
+    document.getElementById('btn-enable-vote-label').textContent = 'Enabling…';
+
+    const result = await VoteGuard.armEvmVote(voterId);
+    if (!result.ok) {
+      btn.disabled = false;
+      btn.classList.remove('opacity-50', 'pointer-events-none');
+      document.getElementById('btn-enable-vote-label').textContent = 'Enable Vote';
+      if (result.data.code === 'DUPLICATE_VOTE') {
+        block(result.data.message);
+        return;
+      }
+      VoteGuard.showBanner(banner, result.data.message, 'error');
+      // A lost response or conflict can mean the server is already armed.
+      // Reconcile before allowing another arm; keep cancellation available.
+      if (!result.status || result.status >= 500 || result.status === 409) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'pointer-events-none');
+        document.getElementById('btn-cancel-evm').classList.remove('hidden');
+        pollEvmStatus();
+      } else {
+        pollEvmStatus(false);
+      }
+      return;
+    }
+
+    renderButtonMap(result.data.buttons);
+    evmWaiting = true;
+    evmExpiresAt = result.data.expiresAt;
+    document.getElementById('btn-enable-vote-label').textContent = 'Enable Vote';
+    document.getElementById('btn-cancel-evm').classList.remove('hidden');
+    const waiting = document.getElementById('evm-waiting');
+    waiting.classList.remove('hidden');
+    waiting.classList.add('flex');
+    setEvmLink('armed');
+    pollEvmStatus();
+  });
+
+  document.getElementById('btn-cancel-evm').addEventListener('click', async () => {
+    const result = await VoteGuard.cancelEvmVote();
+    if (!result.ok) {
+      VoteGuard.showBanner(banner, `Cancellation failed: ${result.data.message} The EVM may still be armed.`, 'error');
+      return;
+    }
+    resetEvmUi();
+    pollEvmStatus(false);
+  });
+
+  document.getElementById('btn-flag-query').addEventListener('click', async () => {
+    const issue = (prompt('Short issue title (e.g. "Voter ID mismatch"):') || '').trim();
+    if (!issue) return;
+    const description = (prompt('Describe the issue in more detail:') || '').trim();
+    if (!description) return;
+    const result = await VoteGuard.raiseQuery(issue, description, voterId);
+    VoteGuard.showBanner(banner, result.ok ? 'Query raised — visible to you and the constituency admin.' : result.data.message, result.ok ? 'success' : 'error');
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    if (confirm('Sign out of this booth terminal?')) {
+      VoteGuard.logout();
+      location.href = 'officer-auth.html';
+    }
+  });
+
+  init();
+})();
+</script>
+</body></html>

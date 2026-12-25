@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `face_descriptor` text;

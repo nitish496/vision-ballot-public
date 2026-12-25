@@ -1,0 +1,14 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "https://your-voteguard-backend.example/health"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://your-voteguard-backend.example/api/:path*"
+    }
+  ]
+}

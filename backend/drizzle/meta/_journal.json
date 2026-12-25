@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1789108718399,
+      "tag": "0000_fair_lizard",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1789444781834,
+      "tag": "0001_needy_mimic",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1789494919566,
+      "tag": "0002_blushing_alex_wilder",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="i18n/dictionary.js"></script>
+<script src="i18n/south-dictionary.js"></script>
+<script src="i18n/refresh-dictionary.js"></script>
+<script src="i18n/requested-changes-dictionary.js"></script>
+<script src="i18n/templates.js"></script>
+<script src="i18n/i18n-core.js"></script>
+
+
+<meta charset="utf-8"><link rel="icon" href="assets/logo.png" type="image/png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vision Ballot Face Enrollment</title>
+<style>
+  :root{--bg:#f9f9f9;--card:#fff;--ink:#1a1c1c;--muted:#42484a;--line:#c2c7ca;
+        --primary:#2e4852;--ok:#38492f;--okbg:#d4e9c5;--err:#ba1a1a;--errbg:#ffdad6;
+        --warnbg:#fff4d6;--warn:#6b4b00;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+  header.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:2px 0 0}
+  .card{background:var(--card);border:1px solid rgba(0,0,0,.08);border-radius:12px;
+        padding:18px;margin-top:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{font-size:16px;margin:0 0 10px;font-weight:700}
+  h3{font-size:14px;margin:18px 0 8px;font-weight:700}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);
+        text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+  select,input[type=text]{width:100%;height:42px;padding:0 12px;border:1px solid var(--line);
+        border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+  input[type=file]{width:100%;padding:10px;border:1px dashed var(--line);border-radius:8px;background:#fff}
+  button{font:inherit;font-weight:700;border:none;border-radius:8px;padding:11px 16px;
+         background:var(--primary);color:#fff;cursor:pointer}
+  button.secondary{background:#e8e8e8;color:var(--ink)}
+  button.danger{background:var(--errbg);color:#93000a}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1 1 220px;min-width:0}
+  .banner{padding:10px 14px;border-radius:8px;margin-top:12px;font-weight:500}
+  .banner.ok{background:var(--okbg);color:var(--ok)}
+  .banner.err{background:var(--errbg);color:#93000a}
+  .banner.info{background:#eee;color:var(--ink)}
+  .banner.warn{background:var(--warnbg);color:var(--warn)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+  .shot{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:12px}
+  .shot img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#eee;display:block}
+  .shot .label{margin-top:6px;font-weight:700;word-break:break-word}
+  .shot .why{color:#93000a}
+  .shot.good{border-color:#7aa06a}
+  .shot.bad{border-color:#e3a3a0;background:#fffafa}
+  video{width:100%;max-width:360px;aspect-ratio:4/3;object-fit:cover;background:#111;border-radius:10px;display:block}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .pill.yes{background:var(--okbg);color:var(--ok)}
+  .pill.no{background:#eee;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .count{font-weight:700}
+  .note{background:#eef4f6;border-left:3px solid var(--primary);padding:10px 14px;
+        border-radius:6px;color:var(--muted);margin-top:12px}
+  .hide{display:none!important}
+  @media(max-width:520px){.wrap{padding:16px 12px 48px}}
+</style>
+<link rel="stylesheet" href="assets/brand.css"></head><body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/logo.png" alt="Vision Ballot logo" class="vision-ballot-logo" width="64" height="64">
+    <div>
+      <h1>Face Enrollment</h1>
+      <p class="sub">Register the reference face for each officer and voter, before polling day.</p>
+    </div>
+  </header>
+
+  <div id="page-banner" class="banner info hide"></div>
+
+  <div class="card">
+    <h2>1. Load the face recognition models</h2>
+    <p class="muted" id="models-status">Not loaded yet.</p>
+    <button id="load-models-btn" type="button">Load models</button>
+    <div class="note">
+      Photos and camera frames never leave this device. The browser turns each
+      face into a list of 128 numbers and only those numbers are sent to the
+      server — they can be compared against each other, but cannot be turned
+      back into a photograph.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Choose who you are enrolling</h2>
+    <div class="row">
+      <div>
+        <label for="kind-select">Person type</label>
+        <select id="kind-select">
+          <option value="voter">Voter</option>
+          <option value="officer">Officer / admin account</option>
+        </select>
+      </div>
+      <div>
+        <label for="person-select">Person</label>
+        <select id="person-select"><option value="">Load the list first…</option></select>
+      </div>
+      <div style="flex:0 0 auto">
+        <button id="refresh-list-btn" class="secondary" type="button">Refresh list</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Add reference photos</h2>
+    <p class="muted">
+      Pick 1–5 clear, front-facing photos of this one person. Two or three
+      photos in different lighting make the reference noticeably more reliable
+      than a single photo. Each photo is checked here before anything is sent.
+    </p>
+    <input type="file" id="photo-input" accept="image/*" multiple>
+    <div id="shots" class="shots"></div>
+
+    <h3>…or capture from the camera instead</h3>
+    <video id="cam" playsinline muted class="hide"></video>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:0 0 auto"><button id="cam-start-btn" class="secondary" type="button">Start camera</button></div>
+      <div style="flex:0 0 auto"><button id="cam-shot-btn" class="secondary" type="button" disabled>Take a shot</button></div>
+      <div style="flex:0 0 auto"><button id="cam-stop-btn" class="secondary" type="button" disabled>Stop camera</button></div>
+    </div>
+    <div id="capture-banner" class="banner info hide"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Save the enrollment</h2>
+    <p class="muted"><span id="usable-count" class="count">0</span> usable photo(s) ready.</p>
+    <div class="row">
+      <div style="flex:0 0 auto"><button id="save-btn" type="button" disabled>Save enrollment</button></div>
+      <div style="flex:0 0 auto"><button id="clear-btn" class="secondary" type="button">Clear photos</button></div>
+      <div style="flex:0 0 auto"><button id="reset-btn" class="danger" type="button">Clear this person's enrollment</button></div>
+    </div>
+    <div id="save-banner" class="banner info hide"></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Prove it works</h2>
+    <p class="muted">
+      Check a live camera capture against what is on file for the selected
+      person. Nothing is stored and no one is signed in — this is just to
+      confirm the enrollment before you rely on it.
+    </p>
+    <div class="row">
+      <div style="flex:0 0 auto"><button id="test-btn" class="secondary" type="button" disabled>Test the selected person</button></div>
+    </div>
+    <div id="test-banner" class="banner info hide"></div>
+  </div>
+
+  <div class="card">
+    <h2>Enrollment status</h2>
+    <p class="muted" id="status-summary">Load the list to see who still needs enrolling.</p>
+    <div style="overflow-x:auto"><table id="status-table" class="hide">
+      <thead><tr><th>Name</th><th>ID / username</th><th>Type</th><th>Enrolled</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="voteguard-api.js"></script>
+<script src="vendor/face-api.js"></script>
+<script src="face/face-core.js"></script>
+<script>
+  // Admin-only page. The backend enforces this too (every /enrollment route
+  // is ADMIN-only), but bouncing early avoids showing a page whose every
+  // action would 403.
+  VoteGuard.requireRole("ADMIN");
+
+  const el = (id) => document.getElementById(id);
+  const shots = [];              // { descriptor|null, url, name, ok, why, quality }
+  let statusData = null;
+
+  function banner(id, message, tone) {
+    const node = el(id);
+    node.textContent = message;
+    node.className = "banner " + (tone || "info");
+    node.classList.remove("hide");
+  }
+  function hideBanner(id) { el(id).classList.add("hide"); }
+
+  // ---- Models ----
+  async function loadModels() {
+    const btn = el("load-models-btn");
+    btn.disabled = true;
+    el("models-status").textContent = "Loading models (about 7 MB, once per visit)…";
+    const res = await VBFace.loadModels();
+    if (!res.ok) {
+      el("models-status").textContent = res.message;
+      banner("page-banner", res.message, "err");
+      btn.disabled = false;
+      return;
+    }
+    el("models-status").textContent = "Models loaded — ready to enroll.";
+    btn.textContent = "Models loaded";
+    hideBanner("page-banner");
+  }
+
+  // ---- Who can be enrolled ----
+  async function refreshList() {
+    const btn = el("refresh-list-btn");
+    btn.disabled = true;
+    const res = await VoteGuard.getEnrollmentStatus();
+    btn.disabled = false;
+    if (!res.ok) {
+      banner("page-banner", res.data.message || "Couldn't load the list of people.", "err");
+      return;
+    }
+    statusData = res.data;
+    populatePeople();
+    renderStatusTable();
+    hideBanner("page-banner");
+  }
+
+  function currentPeople() {
+    if (!statusData) return [];
+    return el("kind-select").value === "officer"
+      ? statusData.officers.people
+      : statusData.voters.people;
+  }
+
+  function populatePeople() {
+    const select = el("person-select");
+    const people = currentPeople();
+    select.innerHTML = "";
+    if (!people.length) {
+      select.innerHTML = '<option value="">No one to show</option>';
+      return;
+    }
+    for (const p of people) {
+      const opt = document.createElement("option");
+      opt.value = p.label;
+      opt.textContent = p.enrolled ? VG_I18N.template("{name} ({label}) — enrolled", { name: p.name, label: p.label }) : `${p.name} (${p.label})`;
+      select.appendChild(opt);
+    }
+    updateButtons();
+  }
+
+  function renderStatusTable() {
+    if (!statusData) return;
+    const table = el("status-table");
+    const body = table.querySelector("tbody");
+    body.innerHTML = "";
+    const rows = [
+      ...statusData.officers.people.map((p) => ({ ...p, type: "Officer" })),
+      ...statusData.voters.people.map((p) => ({ ...p, type: "Voter" })),
+    ];
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td>${VoteGuard.escapeHtml(r.name)}</td>` +
+        `<td>${VoteGuard.escapeHtml(r.label)}</td>` +
+        `<td>${r.type}</td>` +
+        `<td><span class="pill ${r.enrolled ? "yes" : "no"}">${r.enrolled ? "Yes" : "Not yet"}</span></td>`;
+      body.appendChild(tr);
+    }
+    table.classList.remove("hide");
+    el("status-summary").textContent = VG_I18N.template(
+      "Officers: {enrolled} of {total} enrolled. Voters: {votersEnrolled} of {votersTotal} enrolled.",
+      { enrolled: statusData.officers.enrolled, total: statusData.officers.total,
+        votersEnrolled: statusData.voters.enrolled, votersTotal: statusData.voters.total }
+    );
+  }
+
+  // ---- Photos ----
+  function renderShots() {
+    const box = el("shots");
+    box.innerHTML = "";
+    shots.forEach((s, i) => {
+      const div = document.createElement("div");
+      div.className = "shot " + (s.ok ? "good" : "bad");
+      div.innerHTML =
+        `<img src="${s.url}" alt="">` +
+        `<div class="label">${VoteGuard.escapeHtml(s.name)}</div>` +
+        (s.ok
+          ? `<div class="muted">${VG_I18N.template("Usable — clarity {clarity}, face size {faceSize}", { clarity: VoteGuard.escapeHtml(s.quality.score), faceSize: VoteGuard.escapeHtml(s.quality.faceRatio) })}</div>`
+          : `<div class="why">${VoteGuard.escapeHtml(s.why)}</div>`);
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "secondary";
+      rm.style.marginTop = "8px";
+      rm.style.padding = "6px 10px";
+      rm.textContent = "Remove";
+      rm.addEventListener("click", () => {
+        URL.revokeObjectURL(shots[i].url);
+        shots.splice(i, 1);
+        renderShots();
+      });
+      div.appendChild(rm);
+      box.appendChild(div);
+    });
+    updateButtons();
+  }
+
+  function usableDescriptors() {
+    return shots.filter((s) => s.ok).map((s) => s.descriptor);
+  }
+
+  function updateButtons() {
+    const n = usableDescriptors().length;
+    el("usable-count").textContent = String(n);
+    const person = el("person-select").value;
+    el("save-btn").disabled = !(n > 0 && n <= 5 && person && VBFace.modelsReady());
+    el("test-btn").disabled = !(person && VBFace.modelsReady());
+    el("reset-btn").disabled = !person;
+  }
+
+  async function addFiles(files) {
+    if (!VBFace.modelsReady()) {
+      banner("page-banner", "Load the face recognition models first (step 1).", "warn");
+      return;
+    }
+    for (const file of files) {
+      if (shots.length >= 5) {
+        banner("page-banner", "Five photos is the maximum for one person.", "warn");
+        break;
+      }
+      const url = URL.createObjectURL(file);
+      const result = await VBFace.descriptorFromFile(file);
+      shots.push(
+        result.ok
+          ? { descriptor: result.descriptor, url, name: file.name, ok: true, quality: result.quality }
+          : { descriptor: null, url, name: file.name, ok: false, why: result.message }
+      );
+      renderShots();
+    }
+  }
+
+  // ---- Camera ----
+  async function startCam() {
+    if (!VBFace.modelsReady()) {
+      banner("capture-banner", "Load the face recognition models first (step 1).", "warn");
+      return;
+    }
+    el("cam-start-btn").disabled = true;
+    const res = await VBFace.startCamera(el("cam"));
+    if (!res.ok) {
+      banner("capture-banner", res.message, "err");
+      el("cam-start-btn").disabled = false;
+      return;
+    }
+    el("cam").classList.remove("hide");
+    el("cam-shot-btn").disabled = false;
+    el("cam-stop-btn").disabled = false;
+    banner("capture-banner", `Camera running at ${res.width}×${res.height}.`, "ok");
+  }
+
+  function stopCam() {
+    VBFace.stopCamera(el("cam"));
+    el("cam").classList.add("hide");
+    el("cam-start-btn").disabled = false;
+    el("cam-shot-btn").disabled = true;
+    el("cam-stop-btn").disabled = true;
+    banner("capture-banner", "Camera stopped.", "info");
+  }
+
+  async function takeShot() {
+    if (shots.length >= 5) {
+      banner("capture-banner", "Five photos is the maximum for one person.", "warn");
+      return;
+    }
+    const btn = el("cam-shot-btn");
+    btn.disabled = true;
+    const result = await VBFace.captureFromCamera(el("cam"));
+    btn.disabled = false;
+    if (!result.ok) {
+      banner("capture-banner", result.message, "err");
+      return;
+    }
+    // A thumbnail of exactly the frame that was accepted, so the admin can
+    // see what got enrolled rather than trusting a number.
+    const video = el("cam");
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    shots.push({
+      descriptor: result.descriptor,
+      url: canvas.toDataURL("image/jpeg", 0.8),
+      name: "Camera shot " + (shots.length + 1),
+      ok: true,
+      quality: result.quality,
+    });
+    renderShots();
+    banner("capture-banner", `Captured — clarity ${result.quality.score}.`, "ok");
+  }
+
+  // ---- Save / reset / test ----
+  async function save() {
+    const kind = el("kind-select").value;
+    const label = el("person-select").value;
+    const descriptors = usableDescriptors();
+    const btn = el("save-btn");
+    btn.disabled = true;
+    const res =
+      kind === "officer"
+        ? await VoteGuard.enrollOfficerFace(label, descriptors)
+        : await VoteGuard.enrollVoterFace(label, descriptors);
+    btn.disabled = false;
+    if (!res.ok) {
+      banner("save-banner", res.data.message || "Enrollment failed.", "err");
+      return;
+    }
+    const d = res.data;
+    banner(
+      "save-banner",
+      `${d.subject.name} enrolled from ${d.photosUsed} photo(s)` +
+        (d.replacedExisting ? " — this replaced an earlier enrollment." : ".") +
+        (d.photosUsed > 1 ? ` Photo agreement: ${d.agreement.worstDistance.toFixed(2)} (limit ${d.agreement.limit}).` : ""),
+      "ok"
+    );
+    clearShots();
+    refreshList();
+  }
+
+  function clearShots() {
+    while (shots.length) URL.revokeObjectURL(shots.pop().url);
+    renderShots();
+  }
+
+  async function resetPerson() {
+    const kind = el("kind-select").value;
+    const label = el("person-select").value;
+    const ok = await VoteGuard.showConfirmModal({
+      title: "Clear this enrollment?",
+      message:
+        "The stored reference face for this person will be removed. They won't be able to pass a camera check until they are enrolled again.",
+      confirmLabel: "Clear it",
+    });
+    if (!ok) return;
+    const res = await VoteGuard.resetEnrollment(kind, label);
+    if (!res.ok) {
+      banner("save-banner", res.data.message || "Couldn't clear that enrollment.", "err");
+      return;
+    }
+    banner("save-banner", `Enrollment cleared for ${res.data.name}.`, "info");
+    refreshList();
+  }
+
+  async function testPerson() {
+    const kind = el("kind-select").value;
+    const label = el("person-select").value;
+    if (!VBFace.cameraRunning()) {
+      banner("test-banner", "Start the camera first, then look at it and press this again.", "warn");
+      return;
+    }
+    const btn = el("test-btn");
+    btn.disabled = true;
+    const capture = await VBFace.captureFromCamera(el("cam"));
+    if (!capture.ok) {
+      banner("test-banner", capture.message, "err");
+      btn.disabled = false;
+      return;
+    }
+    const res = await VoteGuard.testEnrollment(kind, label, capture.descriptor);
+    btn.disabled = false;
+    if (!res.ok) {
+      banner("test-banner", res.data.message || "The test couldn't be run.", "err");
+      return;
+    }
+    const d = res.data;
+    if (!d.enrolled) {
+      banner("test-banner", d.message, "warn");
+      return;
+    }
+    banner(
+      "test-banner",
+      d.matched
+        ? `Match — the camera recognised ${d.name} (difference ${d.distance}, must be under ${d.threshold}).`
+        : `No match — this is not ${d.name} as enrolled (difference ${d.distance}, must be under ${d.threshold}). If this IS them, re-enroll with clearer photos.`,
+      d.matched ? "ok" : "err"
+    );
+  }
+
+  // ---- Wiring ----
+  el("load-models-btn").addEventListener("click", loadModels);
+  el("refresh-list-btn").addEventListener("click", refreshList);
+  el("kind-select").addEventListener("change", populatePeople);
+  el("person-select").addEventListener("change", updateButtons);
+  el("photo-input").addEventListener("change", (e) => {
+    addFiles(Array.from(e.target.files || []));
+    e.target.value = ""; // so picking the same file twice still fires
+  });
+  el("cam-start-btn").addEventListener("click", startCam);
+  el("cam-shot-btn").addEventListener("click", takeShot);
+  el("cam-stop-btn").addEventListener("click", stopCam);
+  el("save-btn").addEventListener("click", save);
+  el("clear-btn").addEventListener("click", clearShots);
+  el("reset-btn").addEventListener("click", resetPerson);
+  el("test-btn").addEventListener("click", testPerson);
+
+  // Never leave the camera light on because someone closed the tab mid-enrollment.
+  window.addEventListener("pagehide", () => VBFace.stopCamera(el("cam")));
+
+  refreshList();
+</script>
+</body></html>

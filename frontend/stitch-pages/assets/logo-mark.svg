@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Vision Ballot</title>
+  <circle cx="64" cy="64" r="52" fill="#fff"/>
+  <path d="M16.4 70.5A49 49 0 0 1 79.2 15.4" fill="none" stroke="#f47721" stroke-width="6" stroke-linecap="round"/>
+  <path d="M79.2 15.4a49 49 0 0 1 9.4 1.7" fill="none" stroke="#2386a4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M88.6 17.1a49 49 0 0 1-72.2 53.4" fill="none" stroke="#17834a" stroke-width="6" stroke-linecap="round"/>
+  <rect x="42" y="31" width="44" height="63" rx="5" fill="#fff" stroke="#183b3e" stroke-width="4"/>
+  <path d="M53 42h22M53 55h22M53 68h13" fill="none" stroke="#183b3e" stroke-width="4" stroke-linecap="round"/>
+  <rect x="49" y="39" width="4" height="4" rx="1" fill="#f47721"/>
+  <rect x="49" y="52" width="4" height="4" rx="1" fill="#17834a"/>
+  <rect x="49" y="65" width="4" height="4" rx="1" fill="#183b3e"/>
+  <path d="m57 80 7 7 14-15" fill="none" stroke="#17834a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

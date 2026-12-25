@@ -1,0 +1,9 @@
+.DS_Store
+**/.DS_Store
+esp32-firmware/**/config.local.h
+frontend/node_modules/
+.replay-tmp/
+/vision-ballot-updated/
+/vision-ballot-updated 2/
+/vision-ballot-updated.zip
+/work/

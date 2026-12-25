@@ -1,0 +1,4 @@
+@import "tailwindcss" source(none);
+@config "../tailwind.config.cjs";
+@source "../stitch-pages/*.html";
+@source "../stitch-pages/*.js";

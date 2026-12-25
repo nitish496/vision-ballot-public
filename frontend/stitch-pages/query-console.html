@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<script src="i18n/dictionary.js"></script>
+<script src="i18n/south-dictionary.js"></script>
+<script src="i18n/refresh-dictionary.js"></script>
+<script src="i18n/requested-changes-dictionary.js"></script>
+<script src="i18n/templates.js"></script>
+<script src="i18n/i18n-core.js"></script>
+
+<meta charset="utf-8"><link rel="icon" href="assets/logo.png" type="image/png"><script>(function(){try{var s=JSON.parse(sessionStorage.getItem('voteguard.session')||'null');if(!s||!s.user){document.documentElement.style.visibility='hidden';location.replace('officer-auth.html');return;}if(!['ADMIN','DISTRICT_ELECTION_OFFICER','STATE_ADMIN_ELECTION_OFFICER'].includes(s.user.role)){document.documentElement.style.visibility='hidden';location.replace('officer-booth-dashboard.html');}}catch(e){document.documentElement.style.visibility='hidden';location.replace('officer-auth.html');}})();</script><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Vision Ballot Query Console</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"secondary-fixed-dim": "#ccc6ba", "secondary-container": "#e8e2d5", "on-secondary-fixed": "#1e1b14", primary: "#2e4852", tertiary: "#38492f", "on-error-container": "#93000a", background: "#f9f9f9", "surface-container": "#eeeeee", "outline-variant": "#c2c7ca", "on-tertiary-fixed": "#101f09", "on-background": "#1a1c1c", "on-surface-variant": "#42484a", "primary-fixed-dim": "#afcbd7", "primary-fixed": "#cbe7f3", "inverse-surface": "#2f3131", "on-primary-fixed": "#021f28", "error-container": "#ffdad6", "on-primary-container": "#bed9e6", outline: "#72787b", "tertiary-fixed": "#d4e9c5", "surface-container-high": "#e8e8e8", "on-secondary-fixed-variant": "#4a463d", "surface-variant": "#e2e2e2", "tertiary-container": "#4f6145", "surface-dim": "#dadada", "tertiary-fixed-dim": "#b9cdaa", "on-error": "#ffffff", "on-surface": "#1a1c1c", "surface-container-highest": "#e2e2e2", "inverse-primary": "#afcbd7", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "inverse-on-surface": "#f1f1f1", surface: "#f9f9f9", "surface-bright": "#f9f9f9", "on-primary": "#ffffff", "on-primary-fixed-variant": "#304a54", "primary-container": "#46606a", error: "#ba1a1a", "surface-container-low": "#f3f3f3", "on-tertiary": "#ffffff", "on-secondary-container": "#68645a", "surface-tint": "#48626d", "on-tertiary-container": "#c7dbb8", secondary: "#625e54", "on-tertiary-fixed-variant": "#3a4c31", "secondary-fixed": "#e8e2d5", "tertiary-dim": "#51506c", "primary-dim": "#4d525f", "secondary-dim": "#515359", "error-dim": "#4e0309"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"space-2xl": "2rem", "space-3xl": "3rem", "space-md": "0.75rem", "margin-mobile": "1rem", "space-lg": "1rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-4xl": "4rem", "gutter-mobile": "0.75rem", "space-xxs": "0.125rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "gutter-tablet": "1rem", DEFAULT: "0.5rem", xl: "1.5rem", "2xl": "2rem", lg: "1rem", sm: "0.25rem", md: "0.75rem"}, fontFamily: {"body-md-bold": ["Inter"], "body-md-medium": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-xl-mobile": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "code-mono": ["JetBrains Mono"], "label-md": ["Inter"], "headline-xl": ["Inter"], "label-sm": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md-bold": ["14px", {lineHeight: "20px", fontWeight: "600"}], "body-md-medium": ["14px", {lineHeight: "20px", fontWeight: "500"}], "body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], "body-lg": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-xl-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "700"}], "headline-lg-mobile": ["22px", {lineHeight: "30px", letterSpacing: "0em", fontWeight: "600"}], "headline-md": ["20px", {lineHeight: "28px", letterSpacing: "-0.005em", fontWeight: "600"}], "headline-lg": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "600"}], "code-mono": ["13px", {lineHeight: "18px", fontWeight: "500"}], "label-md": ["13px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "headline-xl": ["36px", {lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "600"}]}}}};</script><link rel="stylesheet" href="assets/brand.css"></head><body class="bg-background font-body-md text-on-surface antialiased"><a class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-space-md focus:py-space-sm focus:bg-primary focus:text-on-primary focus:rounded-lg focus:outline-none" href="#main-content">Skip to main content</a><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-space-xl pb-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="px-space-xl mb-space-2xl flex items-center gap-space-sm shrink-0"><img src="assets/logo.png" alt="Vision Ballot logo" class="vision-ballot-logo" width="64" height="64"><div class="flex flex-col"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface leading-none">Vision Ballot</span><span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider mt-space-xxs">EVM Terminal</span></div></div><div class="px-space-xl mb-space-md"><span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Navigation Engine</span></div><nav class="flex-1 px-space-lg flex flex-col gap-space-xs" data-active-classes="bg-secondary-container text-on-secondary-fixed font-bold rounded-lg shadow-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="officer-booth" href="officer-booth-dashboard.html">Officer Booth</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="admin-control-center" href="admin-control-center.html">Admin Control Center</a><a class="flex items-center px-space-md py-space-sm transition-colors bg-secondary-container text-on-secondary-fixed font-bold rounded-lg shadow-sm" aria-current="page" data-path="query-console" href="query-console.html">Query Console</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="live-results" href="live-results.html">Live Results</a><a class="flex items-center px-space-md py-space-sm rounded-lg font-body-md-medium text-body-md-medium text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="about-and-hardware" href="about-hardware.html">About &amp; Hardware</a></nav><div class="px-space-lg mt-auto"><div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs"></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm uppercase font-semibold tracking-wider text-secondary">ACADEMIC ELECTION INFRASTRUCTURE &amp; EVM PORTAL</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm bg-surface-container px-space-md py-space-xs rounded-lg"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-code-mono text-code-mono text-on-surface font-medium">COM3:9600</span></div><span class="text-outline-variant font-code-mono text-code-mono">|</span><div class="flex items-center gap-space-xxs text-tertiary"><span class="material-symbols-outlined text-[15px]">lock</span><span class="font-label-sm text-label-sm font-semibold tracking-wider uppercase">AES-256</span></div></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><button class="p-space-xs text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors flex items-center justify-center" id="btn-logout" title="Sign Out" type="button"><span class="material-symbols-outlined text-[20px]">lock_clock</span></button></div></div></header><main class="relative pt-20 bg-background min-h-screen px-space-xl py-space-xl" id="main-content"><div class="flex flex-col w-full gap-space-xl">
+<header class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold text-secondary mb-space-xxs" id="scope-kicker">Query Console</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight" id="console-title">Loading…</h1>
+<span class="font-body-md-medium text-body-md-medium text-secondary" id="console-subtitle">&nbsp;</span>
+</div>
+<button class="w-full lg:w-auto h-11 px-space-lg rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-md-bold text-body-md-bold flex items-center justify-center gap-space-sm shadow-sm transition-all shrink-0" id="btn-raise-query" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span id="raise-btn-label">Raise New Query</span>
+</button>
+</header>
+
+<div class="hidden" id="console-banner" role="alert"></div>
+
+<section id="election-control-panel" class="hidden bg-surface-container-lowest rounded-xl shadow-sm p-space-xl flex flex-col gap-space-md" aria-labelledby="election-control-heading">
+  <div class="flex flex-col gap-1">
+    <h2 id="election-control-heading" class="font-headline-md text-headline-md font-bold text-on-surface">Election Control</h2>
+    <p id="election-control-help" class="font-body-md text-body-md text-secondary">Manage election rounds within your authority.</p>
+  </div>
+  <div id="managed-elections" class="flex flex-col gap-space-sm"><p class="font-body-md text-body-md text-secondary">Loading elections…</p></div>
+</section>
+
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between mb-space-xs flex-wrap gap-space-sm">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface" id="list-heading">Queries</h2>
+<span class="inline-flex items-center gap-space-xs bg-error-container text-on-error-container px-space-md py-space-xs rounded-full font-label-sm text-label-sm font-bold uppercase" id="open-count">— Open</span>
+</div>
+<div class="flex flex-col gap-space-md" id="query-list">
+<span class="font-body-md text-body-md text-secondary">Loading queries…</span>
+</div>
+</section>
+</div>
+
+<script src="config.js"></script>
+<script src="voteguard-api.js"></script>
+<script>
+  const user = (function() {
+    const u = VoteGuard.currentUser();
+    if (!u) { window.location.href = 'officer-auth.html'; return null; }
+    if (!['ADMIN', 'DISTRICT_ELECTION_OFFICER', 'STATE_ADMIN_ELECTION_OFFICER'].includes(u.role)) {
+      window.location.href = 'officer-booth-dashboard.html';
+      return null;
+    }
+    return u;
+  })();
+
+  const myLevel = user ? VoteGuard.levelForRole(user.role) : null;
+
+  const SCOPE_COPY = {
+    ADMIN: { title: 'Constituency Queries', subtitleFallback: 'Your constituency' },
+    DISTRICT_ELECTION_OFFICER: { title: 'District Queries', subtitleFallback: 'Your assigned district' },
+    STATE_ADMIN_ELECTION_OFFICER: { title: 'State Queries', subtitleFallback: 'State-wide oversight' },
+  };
+
+  const STATUS_META = {
+    OPEN: { label: 'Open', icon: 'flag', tone: 'text-error' },
+    RESOLVED: { label: 'Resolved', icon: 'check_circle', tone: 'text-tertiary' },
+    ESCALATED_TO_TECH: { label: 'Escalated to Technical Team', icon: 'engineering', tone: 'text-secondary' },
+  };
+
+  const EVENT_LABELS = {
+    RAISED: 'Raised',
+    FORWARDED: 'Forwarded',
+    RESOLVED: 'Resolved',
+    ESCALATED_TO_TECH: 'Escalated to Technical Team',
+  };
+
+  const timelineCache = {};
+  const expandedIds = new Set();
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    try {
+      return new Date(iso).toLocaleString();
+    } catch {
+      return String(iso);
+    }
+  }
+
+  async function loadElectionControls() {
+    if (!user || !['DISTRICT_ELECTION_OFFICER', 'STATE_ADMIN_ELECTION_OFFICER'].includes(user.role)) return;
+    const panel = document.getElementById('election-control-panel');
+    panel.classList.remove('hidden');
+    document.getElementById('election-control-heading').textContent = user.role === 'STATE_ADMIN_ELECTION_OFFICER' ? 'State Election Control' : 'District Election Control';
+    document.getElementById('election-control-help').textContent = user.role === 'STATE_ADMIN_ELECTION_OFFICER'
+      ? 'Stop an active election anywhere in the state or start a new round after closure.'
+      : 'Stop an active election within your district.';
+    const result = await VoteGuard.getElectionControl();
+    const list = document.getElementById('managed-elections');
+    if (!result.ok) { list.textContent = result.data.message; return; }
+    list.innerHTML = '';
+    const entries = result.data.constituencies || [];
+    if (!entries.length) { list.textContent = 'No constituencies are assigned to this election control scope.'; return; }
+    entries.forEach((entry) => {
+      const election = entry.election;
+      const status = election ? election.status : 'NOT_STARTED';
+      const row = document.createElement('article');
+      row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-space-md rounded-lg bg-surface-container-low p-space-md';
+      const detail = document.createElement('div');
+      detail.className = 'flex flex-col gap-space-xxs';
+      const name = document.createElement('strong');
+      name.className = 'font-body-md-bold text-body-md-bold text-on-surface';
+      name.textContent = entry.name;
+      const state = document.createElement('span');
+      state.className = 'font-label-sm text-label-sm text-secondary';
+      const statusLabels = { NOT_STARTED: 'Not Started', IN_PROGRESS: 'Election in Progress', CLOSED: 'Election Closed' };
+      state.textContent = election ? `${election.name} · ${statusLabels[status] || status}` : 'No election started';
+      detail.append(name, state);
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-space-sm';
+      if (status === 'IN_PROGRESS') {
+        const stop = document.createElement('button');
+        stop.type = 'button';
+        stop.className = 'px-space-md py-space-sm rounded-lg bg-error text-on-error font-label-sm text-label-sm font-bold';
+        stop.textContent = 'Stop Election';
+        stop.addEventListener('click', async () => {
+          const confirmed = await VoteGuard.showConfirmModal({
+            title: VG_I18N.template('Stop election in {constituency}?', { constituency: entry.name }),
+            message: VG_I18N.t('Stopping is final for this round. Voting will stop and the final results will become available.'),
+            confirmLabel: 'Stop Election',
+          });
+          if (!confirmed) return;
+          const stopped = await VoteGuard.stopElection(election.id);
+          if (!stopped.ok) { VoteGuard.showBanner(document.getElementById('console-banner'), stopped.data.message, 'error'); return; }
+          await loadElectionControls();
+        });
+        actions.appendChild(stop);
+      } else if (user.role === 'STATE_ADMIN_ELECTION_OFFICER') {
+        const start = document.createElement('button');
+        start.type = 'button';
+        start.className = 'px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-bold';
+        start.textContent = election ? 'Start New Election' : 'Start Election';
+        start.addEventListener('click', async () => {
+          const confirmed = await VoteGuard.showConfirmModal({
+            title: VG_I18N.template(election ? 'Start a new round in {constituency}?' : 'Start election in {constituency}?', { constituency: entry.name }),
+            message: VG_I18N.t(election ? 'Voter eligibility will reset for this new round. Previous round ballots remain stored.' : 'This will open voting for this constituency.'),
+            confirmLabel: election ? 'Start New Election' : 'Start Election',
+          });
+          if (!confirmed) return;
+          const started = await VoteGuard.startElectionForConstituency(entry.id, election ? election.name : 'General Election');
+          if (!started.ok) { VoteGuard.showBanner(document.getElementById('console-banner'), started.data.message, 'error'); return; }
+          await loadElectionControls();
+        });
+        actions.appendChild(start);
+      }
+      row.append(detail, actions);
+      list.appendChild(row);
+    });
+  }
+
+  async function loadScopeLabel() {
+    const copy = SCOPE_COPY[user.role] || { title: 'Query Console', subtitleFallback: '' };
+    document.getElementById('console-title').textContent = copy.title;
+    document.getElementById('console-subtitle').textContent = `${copy.subtitleFallback} • ${user.name} (${user.username})`;
+
+    // Real data only, never fabricated: the admin console already has a
+    // dashboard endpoint that returns the real constituency name — reuse
+    // it here rather than inventing one. DEO/State have no equivalent
+    // lookup endpoint yet, so their subtitle stays at the fallback above.
+    if (user.role === 'ADMIN') {
+      const dash = await VoteGuard.getAdminDashboard();
+      if (dash.ok && dash.data.constituency) {
+        VG_I18N.setTemplate(document.getElementById('console-title'), "Constituency Queries — {constituency}", { constituency: VoteGuard.escapeHtml(dash.data.constituency.name) });
+      }
+    }
+
+    document.getElementById('raise-btn-label').textContent =
+      user.role === 'STATE_ADMIN_ELECTION_OFFICER' ? 'Escalate New Query to Technical Team' : 'Raise New Query';
+  }
+
+  function renderTimeline(events) {
+    if (!events.length) {
+      return '<p class="font-body-md text-body-md text-secondary">No history yet.</p>';
+    }
+    return (
+      '<ol class="flex flex-col gap-space-sm border-l-2 border-outline-variant/40 ml-space-xs pl-space-lg">' +
+      events
+        .map((e) => {
+          const from = e.fromLevel ? VoteGuard.levelLabel(e.fromLevel) : null;
+          const to = e.toLevel ? VoteGuard.levelLabel(e.toLevel) : e.type === 'ESCALATED_TO_TECH' ? 'Technical Team' : null;
+          const arrow = from && to ? `${VoteGuard.escapeHtml(from)} &rarr; ${VoteGuard.escapeHtml(to)}` : to ? `&rarr; ${VoteGuard.escapeHtml(to)}` : '';
+          return `<li class="relative">
+            <span class="absolute -left-space-lg top-1 w-2 h-2 rounded-full bg-primary"></span>
+            <div class="flex flex-col">
+              <span class="font-body-md-bold text-body-md-bold text-on-surface">${VoteGuard.escapeHtml(EVENT_LABELS[e.type] || e.type)}</span>
+              <span class="font-label-sm text-label-sm text-secondary">${VoteGuard.escapeHtml(VoteGuard.roleLabel(e.byRole))} • ${fmtDate(e.createdAt)}${arrow ? ' • ' + arrow : ''}</span>
+              ${e.note ? `<span class="font-body-md text-body-md text-on-surface mt-space-xxs">${VoteGuard.escapeHtml(e.note)}</span>` : ''}
+            </div>
+          </li>`;
+        })
+        .join('') +
+      '</ol>'
+    );
+  }
+
+  async function toggleTimeline(queryId, container) {
+    if (expandedIds.has(queryId)) {
+      expandedIds.delete(queryId);
+      container.classList.add('hidden');
+      return;
+    }
+    expandedIds.add(queryId);
+    container.classList.remove('hidden');
+    container.innerHTML = '<span class="font-body-md text-body-md text-secondary">Loading timeline…</span>';
+    if (!timelineCache[queryId]) {
+      const result = await VoteGuard.getQuery(queryId);
+      if (!result.ok) {
+        container.innerHTML = `<span class="font-body-md text-body-md text-error">${VoteGuard.escapeHtml(result.data.message)}</span>`;
+        return;
+      }
+      timelineCache[queryId] = result.data.events;
+    }
+    container.innerHTML = renderTimeline(timelineCache[queryId]);
+  }
+
+  function renderQueries(list) {
+    const container = document.getElementById('query-list');
+    const openCount = list.filter((q) => q.status === 'OPEN').length;
+    document.getElementById('open-count').textContent = `${openCount} Open`;
+
+    if (!list.length) {
+      container.innerHTML = '<span class="font-body-md text-body-md text-secondary">No queries yet.</span>';
+      return;
+    }
+
+    container.innerHTML = '';
+    list.forEach((q) => {
+      const meta = STATUS_META[q.status] || STATUS_META.OPEN;
+      const isMine = q.raisedByUserId === user.id;
+      const isForwardedToMe = !isMine && q.addressedToLevel === myLevel && q.status === 'OPEN';
+      const isActionable = myLevel !== null && q.addressedToLevel === myLevel && q.status === 'OPEN';
+
+      const row = document.createElement('div');
+      row.className = 'flex flex-col gap-space-sm p-space-md rounded-lg bg-surface-container-low';
+
+      const top = document.createElement('div');
+      top.className = 'flex flex-col sm:flex-row sm:items-start justify-between gap-space-md';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-start gap-space-md min-w-0';
+      left.innerHTML = `
+        <span class="material-symbols-outlined ${meta.tone} text-[20px] mt-0.5">${meta.icon}</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body-md-bold text-body-md-bold text-on-surface">${VoteGuard.escapeHtml(q.issue)}</span>
+          ${isForwardedToMe ? '<span class="font-label-sm text-label-sm font-bold text-primary">Forwarded to your station</span>' : ''}
+          <span class="font-label-sm text-label-sm text-secondary">${VoteGuard.escapeHtml(q.description)}</span>
+          <span class="font-label-sm text-label-sm text-secondary mt-space-xxs">
+            Raised by ${VoteGuard.escapeHtml(VoteGuard.roleLabel(q.raisedByRole))}${isMine ? ' (you)' : ''} on ${fmtDate(q.createdAt)}
+            ${q.voterId ? ' • has voter context' : ''}
+          </span>
+          <span class="font-label-sm text-label-sm text-secondary">
+            ${q.status === 'ESCALATED_TO_TECH'
+              ? 'Escalated to the Technical Team'
+              : q.status === 'RESOLVED'
+              ? 'Resolved'
+              : `Currently with: ${VoteGuard.escapeHtml(VoteGuard.levelLabel(q.addressedToLevel))}`}
+          </span>
+        </div>`;
+
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-space-sm shrink-0 flex-wrap';
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className = `font-label-sm text-label-sm font-bold uppercase shrink-0 ${meta.tone}`;
+      statusBadge.textContent = meta.label;
+      right.appendChild(statusBadge);
+
+      const timelineBtn = document.createElement('button');
+      timelineBtn.type = 'button';
+      timelineBtn.className = 'font-label-sm text-label-sm font-bold text-primary hover:underline shrink-0';
+      timelineBtn.textContent = 'View Timeline';
+      right.appendChild(timelineBtn);
+
+      if (isMine || (user.role === 'ADMIN' && q.constituencyId === user.constituencyId)) {
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'px-space-sm py-space-xs rounded-lg border border-error/40 font-label-sm text-label-sm font-bold text-error hover:bg-error-container/50';
+        deleteBtn.textContent = 'Delete Query';
+        deleteBtn.setAttribute('aria-label', `Delete query: ${q.issue}`);
+        deleteBtn.addEventListener('click', async () => {
+          if (!window.confirm('Delete this query and its timeline? This cannot be undone.')) return;
+          const result = await VoteGuard.deleteQuery(q.id);
+          if (!result.ok) { VoteGuard.showBanner(document.getElementById('console-banner'), result.data.message, 'error'); return; }
+          delete timelineCache[q.id];
+          expandedIds.delete(q.id);
+          loadQueries();
+        });
+        right.appendChild(deleteBtn);
+      }
+
+      if (isActionable) {
+        const resolveBtn = document.createElement('button');
+        resolveBtn.type = 'button';
+        resolveBtn.className = 'px-space-md py-space-xs rounded-lg bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold shrink-0 hover:opacity-90';
+        resolveBtn.textContent = 'Resolve';
+        resolveBtn.addEventListener('click', async () => {
+          const values = await VoteGuard.showFormModal({
+            title: 'Resolve Query',
+            submitLabel: 'Resolve',
+            fields: [
+              { name: 'note', label: 'Resolution note', multiline: true, required: true, maxLength: 2000,
+                placeholder: 'What was done to resolve this?' },
+            ],
+          });
+          if (!values) return;
+          const result = await VoteGuard.resolveQuery(q.id, values.note);
+          if (!result.ok) {
+            VoteGuard.showBanner(document.getElementById('console-banner'), result.data.message, 'error');
+            return;
+          }
+          loadQueries();
+        });
+        right.appendChild(resolveBtn);
+
+        const forwardBtn = document.createElement('button');
+        forwardBtn.type = 'button';
+        forwardBtn.className = 'px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-bold shrink-0 hover:opacity-90';
+        const nextLabel = VoteGuard.nextEscalationLabel(user.role);
+        forwardBtn.textContent = nextLabel === 'Technical Team' ? 'Escalate to Technical Team' : `Forward to ${nextLabel}`;
+        forwardBtn.addEventListener('click', async () => {
+          const isEscalation = nextLabel === 'Technical Team';
+          const values = await VoteGuard.showFormModal({
+            title: isEscalation ? 'Escalate to Technical Team' : `Forward to ${nextLabel}`,
+            submitLabel: isEscalation ? 'Escalate' : 'Forward',
+            fields: [
+              { name: 'note', label: `Note for this ${isEscalation ? 'escalation' : 'forward'}`, multiline: true, maxLength: 2000,
+                placeholder: 'Add context for the next level (optional)' },
+            ],
+          });
+          if (!values) return;
+          const result = await VoteGuard.forwardQuery(q.id, values.note || undefined);
+          if (!result.ok) {
+            VoteGuard.showBanner(document.getElementById('console-banner'), result.data.message, 'error');
+            return;
+          }
+          loadQueries();
+        });
+        right.appendChild(forwardBtn);
+      }
+
+      top.appendChild(left);
+      top.appendChild(right);
+      row.appendChild(top);
+
+      const timelineContainer = document.createElement('div');
+      timelineContainer.className = 'hidden pt-space-sm border-t border-outline-variant/30';
+      row.appendChild(timelineContainer);
+
+      timelineBtn.addEventListener('click', () => toggleTimeline(q.id, timelineContainer));
+
+      container.appendChild(row);
+    });
+  }
+
+  async function loadQueries() {
+    const banner = document.getElementById('console-banner');
+    const result = await VoteGuard.listQueries();
+    if (!result.ok) {
+      VoteGuard.showBanner(banner, result.data.message, 'error');
+      return;
+    }
+    banner.classList.add('hidden');
+    renderQueries(result.data);
+  }
+
+  const raiseBtn = document.getElementById('btn-raise-query');
+  if (raiseBtn) {
+    raiseBtn.addEventListener('click', async () => {
+      const values = await VoteGuard.showFormModal({
+        title: document.getElementById('raise-btn-label').textContent,
+        submitLabel: 'Submit',
+        fields: [
+          { name: 'issue', label: 'Short issue title', required: true, maxLength: 150,
+            placeholder: 'e.g. EVM connection dropped' },
+          { name: 'description', label: 'Description', multiline: true, required: true, maxLength: 2000,
+            placeholder: 'Describe the issue in more detail' },
+        ],
+      });
+      if (!values) return;
+      const result = await VoteGuard.raiseQuery(values.issue, values.description);
+      if (!result.ok) {
+        VoteGuard.showBanner(document.getElementById('console-banner'), result.data.message, 'error');
+        return;
+      }
+      loadQueries();
+    });
+  }
+
+  const logoutBtn = document.getElementById('btn-logout');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      const confirmed = await VoteGuard.showConfirmModal({
+        title: 'Sign Out',
+        message: 'Sign out of the query console?',
+        confirmLabel: 'Sign Out',
+      });
+      if (confirmed) {
+        VoteGuard.logout();
+        window.location.href = 'officer-auth.html';
+      }
+    });
+  }
+
+  if (user) {
+    loadScopeLabel();
+    loadQueries();
+    loadElectionControls();
+    setInterval(loadQueries, 8000); // simple polling refresh — see voteguard-api.js header note on SSE
+    if (user.role !== 'ADMIN') setInterval(loadElectionControls, 8000);
+  }
+</script>
+</main></div>
+
+</body></html>

@@ -1,0 +1,74 @@
+/* Extra breathing room for the identity and ballot workflows.
+   Keep these rules local so the public site and other portals stay untouched. */
+.vb-sensitive-flow {
+  line-height: 1.6;
+  letter-spacing: normal;
+  word-spacing: 0.02em;
+}
+
+.vb-sensitive-flow :is(h1, h2, h3, p, label, button, th, td, .note, .banner, .status) {
+  line-height: 1.55;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.vb-sensitive-flow :is(h1, h2, h3) {
+  text-wrap: pretty;
+}
+
+.vb-sensitive-flow label,
+.vb-sensitive-flow th {
+  text-transform: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.vb-sensitive-flow :is(.card, #state-ballot > *, #state-ballot .bg-surface-container-lowest) {
+  min-width: 0;
+}
+
+.vb-sensitive-flow .note {
+  padding: 14px 16px;
+  line-height: 1.7;
+}
+
+.vb-sensitive-flow .card > :is(h2, h3) {
+  margin-bottom: 12px;
+}
+
+.vb-sensitive-flow .card > p {
+  max-width: 72ch;
+  margin-block: 8px 14px;
+}
+
+.vb-sensitive-flow :is(input, select, button) {
+  min-height: 44px;
+}
+
+.vb-sensitive-flow #state-ballot :is(h2, h3) {
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.vb-sensitive-flow #state-ballot .font-label-sm {
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.vb-sensitive-flow #state-ballot #voter-id-value {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .vb-sensitive-flow .wrap {
+    padding-inline: 14px;
+  }
+
+  .vb-sensitive-flow .card {
+    padding: 16px;
+  }
+
+  .vb-sensitive-flow #state-ballot {
+    gap: 16px;
+  }
+}

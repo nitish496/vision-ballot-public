@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="i18n/dictionary.js"></script>
+<script src="i18n/south-dictionary.js"></script>
+<script src="i18n/refresh-dictionary.js"></script>
+<script src="i18n/requested-changes-dictionary.js"></script>
+<script src="i18n/templates.js"></script>
+<script src="i18n/i18n-core.js"></script>
+
+
+<meta charset="utf-8"><link rel="icon" href="assets/logo.png" type="image/png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vision Ballot Camera Check-In</title>
+<style>
+  :root{--bg:#f9f9f9;--card:#fff;--ink:#1a1c1c;--muted:#42484a;--line:#c2c7ca;
+        --primary:#2e4852;--ok:#38492f;--okbg:#d4e9c5;--errbg:#ffdad6;--warnbg:#fff4d6;--warn:#6b4b00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 64px}
+  header.top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  header.top img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+  h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:2px 0 0}
+  .card{background:var(--card);border:1px solid rgba(0,0,0,.08);border-radius:12px;
+        padding:18px;margin-top:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{font-size:16px;margin:0 0 10px;font-weight:700}
+  label{display:block;font-size:12px;font-weight:700;color:var(--muted);
+        text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+  input[type=text]{width:100%;height:46px;padding:0 12px;border:1px solid var(--line);
+        border-radius:8px;font:inherit;font-size:16px}
+  button{font:inherit;font-weight:700;border:none;border-radius:8px;padding:13px 18px;
+         background:var(--primary);color:#fff;cursor:pointer}
+  button.secondary{background:#e8e8e8;color:var(--ink)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1 1 220px;min-width:0}
+  video{width:100%;max-width:420px;aspect-ratio:4/3;object-fit:cover;background:#111;
+        border-radius:12px;display:block}
+  .verdict{margin-top:16px;border-radius:12px;padding:16px 18px;font-weight:700;font-size:16px}
+  .verdict.pass{background:var(--okbg);color:var(--ok)}
+  .verdict.fail{background:var(--errbg);color:#93000a}
+  .verdict.warn{background:var(--warnbg);color:var(--warn)}
+  .verdict .detail{font-weight:500;font-size:14px;margin-top:6px}
+  .status{padding:10px 14px;border-radius:8px;background:#eee;margin-top:12px}
+  .muted{color:var(--muted)}
+  .hide{display:none!important}
+  .note{background:#eef4f6;border-left:3px solid var(--primary);padding:10px 14px;
+        border-radius:6px;color:var(--muted);margin-top:12px}
+</style>
+<link rel="stylesheet" href="assets/brand.css"></head><body>
+<div class="wrap">
+  <header class="top">
+    <img src="assets/logo.png" alt="Vision Ballot logo" class="vision-ballot-logo" width="64" height="64">
+    <div>
+      <h1>Camera Check-In</h1>
+      <p class="sub">Confirm the person in front of you is the voter their ID claims.</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>Camera</h2>
+    <video id="cam" playsinline muted></video>
+    <div class="row" style="margin-top:10px">
+      <div style="flex:0 0 auto"><button id="start-btn" class="secondary" type="button">Start camera</button></div>
+      <div style="flex:0 0 auto"><button id="stop-btn" class="secondary" type="button" disabled>Stop camera</button></div>
+    </div>
+    <div id="cam-status" class="status">Press “Start camera” to begin. Face recognition loads on first use.</div>
+  </div>
+
+  <div class="card">
+    <h2>Check a voter</h2>
+    <div class="row">
+      <div>
+        <label for="voter-id">Voter ID</label>
+        <input id="voter-id" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. RN-V-0001">
+      </div>
+      <div style="flex:0 0 auto">
+        <button id="check-btn" type="button" disabled>Check this voter</button>
+      </div>
+    </div>
+    <div id="verdict" class="verdict hide"></div>
+    <div class="note">
+      The camera picture stays on this terminal. Only a list of 128 numbers
+      describing the face is sent for comparison — never the photo itself.
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="voteguard-api.js"></script>
+<script src="vendor/face-api.js"></script>
+<script src="face/face-core.js"></script>
+<script>
+  // Booth officers run this terminal. The backend enforces the same rule on
+  // every call; this just avoids rendering a page whose every action would 403.
+  VoteGuard.requireRole("BOOTH_OFFICER");
+
+  const el = (id) => document.getElementById(id);
+
+  function status(text) { el("cam-status").textContent = text; }
+
+  function verdict(tone, headline, detail) {
+    const node = el("verdict");
+    node.className = "verdict " + tone;
+    node.innerHTML = "";
+    const h = document.createElement("div");
+    h.textContent = headline;
+    node.appendChild(h);
+    if (detail) {
+      const d = document.createElement("div");
+      d.className = "detail";
+      d.textContent = detail;
+      node.appendChild(d);
+    }
+    node.classList.remove("hide");
+  }
+
+  function updateCheckButton() {
+    el("check-btn").disabled = !(VBFace.cameraRunning() && el("voter-id").value.trim());
+  }
+
+  async function start() {
+    const btn = el("start-btn");
+    btn.disabled = true;
+    if (!VBFace.modelsReady()) {
+      status("Loading face recognition (about 7 MB, once per visit)…");
+      const models = await VBFace.loadModels();
+      if (!models.ok) {
+        status(models.message);
+        btn.disabled = false;
+        return;
+      }
+    }
+    status("Starting the camera…");
+    const cam = await VBFace.startCamera(el("cam"));
+    if (!cam.ok) {
+      // Each camera problem has its own message — "permission blocked" and
+      // "no camera attached" need completely different actions from the
+      // operator, so they must never collapse into one vague failure.
+      status(cam.message);
+      btn.disabled = false;
+      return;
+    }
+    status("Camera ready at " + cam.width + "×" + cam.height + ". Ask the voter to look at the camera.");
+    el("stop-btn").disabled = false;
+    updateCheckButton();
+  }
+
+  function stop() {
+    VBFace.stopCamera(el("cam"));
+    el("start-btn").disabled = false;
+    el("stop-btn").disabled = true;
+    status("Camera stopped.");
+    updateCheckButton();
+  }
+
+  async function check() {
+    const voterId = el("voter-id").value.trim();
+    const btn = el("check-btn");
+    btn.disabled = true;
+    const originalText = btn.textContent;
+    btn.textContent = "Looking…";
+    el("verdict").classList.add("hide");
+
+    const capture = await VBFace.captureFromCamera(el("cam"));
+    if (!capture.ok) {
+      // A capture problem is about the picture, not about the voter — say so,
+      // so nobody reads "no face found" as "this voter was rejected".
+      verdict("warn", "Couldn't get a clear picture", capture.message);
+      btn.disabled = false;
+      btn.textContent = originalText;
+      return;
+    }
+
+    btn.textContent = "Checking…";
+    const res = await VoteGuard.verifyVoter(voterId, capture.descriptor);
+    btn.disabled = false;
+    btn.textContent = originalText;
+
+    if (!res.ok) {
+      verdict("fail", "Check failed", (res.data && res.data.message) || "The server couldn't be reached.");
+      return;
+    }
+
+    const d = res.data;
+    if (d.eligible) {
+      verdict(
+        "pass",
+        "Verified — " + (d.voter ? d.voter.name : voterId) + " may vote",
+        d.faceCheck && d.faceCheck.checked
+          ? "Face matched the photo on record. Hand over the ballot."
+          : "Checked on voter ID only — no face comparison was made."
+      );
+      return;
+    }
+
+    // Every ineligible outcome gets its own plain-English line, because the
+    // officer's next action is different in each case.
+    const REASONS = {
+      NOT_FOUND: "No voter has this ID. Re-type it, or send them to the help desk.",
+      NOT_REGISTERED: "This voter isn't on the register for this election.",
+      WRONG_CONSTITUENCY: "This voter belongs to a different constituency.",
+      WRONG_BOOTH: "This voter is assigned to a different polling booth.",
+      ALREADY_VOTED: "This voter has already cast a vote today.",
+      FACE_NOT_ENROLLED: "This voter has no photo on record, so the camera can't confirm who they are.",
+      FACE_MISMATCH: "The person at the camera does not match the photo on record for this voter ID.",
+      FACE_REQUIRED: "A camera check is required before this voter can proceed.",
+    };
+    verdict("fail", "Not cleared to vote", REASONS[d.reason] || d.message || "This voter cannot proceed.");
+  }
+
+  el("start-btn").addEventListener("click", start);
+  el("stop-btn").addEventListener("click", stop);
+  el("check-btn").addEventListener("click", check);
+  el("voter-id").addEventListener("input", updateCheckButton);
+  el("voter-id").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !el("check-btn").disabled) check();
+  });
+  // Don't leave the camera light on if the tab is closed mid-check.
+  window.addEventListener("pagehide", () => VBFace.stopCamera(el("cam")));
+</script>
+</body></html>

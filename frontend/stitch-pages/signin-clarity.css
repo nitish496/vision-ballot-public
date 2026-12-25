@@ -1,0 +1,54 @@
+/* Sign-in role and action clarity; deliberately scoped to the authentication page. */
+.vb-auth .vb-role-option {
+  min-height: 96px;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  border-color: #b9c8c0;
+  background-color: #fff;
+}
+
+.vb-auth .vb-role-option:hover {
+  border-color: #52796c;
+  background-color: #f7faf8;
+}
+
+.vb-auth .vb-role-option[aria-checked="true"] {
+  border-color: #215f50;
+  background-color: #edf5f0;
+}
+
+.vb-auth .vb-role-option:focus-visible {
+  outline: 3px solid #215f50;
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Let the action stay in view while the user reads the longer face-consent section. */
+.vb-auth > main > div > .max-w-4xl {
+  overflow: visible;
+}
+
+.vb-auth #auth-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  margin-inline: -24px;
+  padding: 14px 24px max(14px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 -8px 18px rgba(24, 63, 56, 0.09);
+  backdrop-filter: blur(8px);
+}
+
+.vb-auth #clean-signin-btn:focus-visible {
+  outline: 3px solid #215f50;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .vb-auth #auth-actions {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+}

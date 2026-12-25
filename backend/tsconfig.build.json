@@ -1,0 +1,15 @@
+{
+  // Production build config — extends the base tsconfig but compiles only
+  // src/, not tests/. The production build (npm run build, what Render
+  // runs) has no business type-checking test files: it doesn't need
+  // @types/jest/supertest resolved, and a devDependency resolution
+  // hiccup in test-only types (seen for real on Render — same pinned
+  // typescript, same lockfile, yet tests/*.test.ts alone reported
+  // "Cannot find module 'supertest'" / missing jest globals — worth
+  // knowing but not worth chasing further, since production simply
+  // shouldn't be compiling tests) has no reason to block a deploy.
+  // `npm run lint` still uses the base tsconfig.json (src + tests) for
+  // full local type-checking during development.
+  "extends": "./tsconfig.json",
+  "include": ["src"]
+}

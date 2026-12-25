@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: voteguard-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    # Render's free-tier web services do NOT support persistent disks
+    # (confirmed 2026-09-10 — Blueprint deploy fails with "disks are not
+    # supported for free tier services"). That means better-sqlite3's data
+    # file lives on the service's normal filesystem, which Render wipes on
+    # every deploy, restart, and free-tier spin-down from inactivity —
+    # NOT suitable for real votes or biometric enrollment. DATABASE_URL below is
+    # just a relative path inside the service's own (ephemeral) filesystem.
+    # ALWAYS reset/re-seed demo data live, right before a demo — see
+    # docs/DEPLOYMENT.md.
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./voteguard.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        sync: false
+      # Destructive demo reset must stay disabled for strict deployments.
+      - key: ALLOW_DEMO_RESET
+        value: "false"
+      - key: FACE_MODE
+        value: strict

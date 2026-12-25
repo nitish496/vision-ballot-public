@@ -1,0 +1,16 @@
+[build]
+  publish = "stitch-pages"
+  command = "echo 'static site, nothing to build'"
+
+# home.html is the real entry point (there's no index.html) — send "/" there.
+[[redirects]]
+  from = "/"
+  to = "/home.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
